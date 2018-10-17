@@ -1,4 +1,4 @@
-ReactElement 构建真实DOM的基本单元，先看一下基本的属性：
+ReactElement 构建真实DOM的雏形，即所谓的[Virtual Dom]中的基本单元(https://reactjs.org/docs/faq-internals.html)先看一下基本的属性：
 ```
 {
   $$typeof: any,
@@ -17,7 +17,7 @@ ReactElement 构建真实DOM的基本单元，先看一下基本的属性：
   _source: Source,
 }
 ```
-type 字段是一个关键字段，可以是string也可以是function,string一般是代码中render方法里写的html标签名，function则是代码中自定义的组件，如class App extends React.Component中App就是一个function
+type 字段是一个关键字段，可以是string也可以是function，string一般是代码中render方法里写的html标签名，function则是代码中自定义的组件，如class App extends React.Component中App就是一个function
 
 ReactComponent 由ReactElement组成的携带状态与方法的集合体，该方法接受三个参数(props, context, updater)
 
