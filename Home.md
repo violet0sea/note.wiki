@@ -31,6 +31,6 @@ function ReactComponent(props, context, updater) {
   this.updater = updater || ReactNoopUpdateQueue;
 }
 ```
-其中updater很重要，开发中最常用的setState就是调用updater.enqueueSetState实现批处理更新，updater默认为ReactNoopComponent，真正inject是在render的时候，源码中是在ReactCompositeComponent对象的mountComponent里实例化Component后添加的，updater = updateQueue(===ReactUpdateQueue)
+其中updater很重要，开发中最常用的setState就是调用updater.enqueueSetState实现batchingStrategy(批处理)更新，updater默认为ReactNoopComponent，真正inject是在render的时候，源码中是在ReactCompositeComponent对象的mountComponent里实例化Component后添加的，updater = updateQueue(===ReactUpdateQueue)
 
 
